@@ -135,18 +135,23 @@ function logout() {
     });
 }
 
-function redirectToLogin(action) {
+function redirectToLogin(action, view) {
     if (action) {
         sessionStorage.setItem("pendingAuthAction", JSON.stringify(action));
     }
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
     const query = window.location.search || "";
-    window.location.href = `login.html?redirect=${encodeURIComponent(currentPage + query)}`;
+    let url = `login.html?redirect=${encodeURIComponent(currentPage + query)}`;
+    if (view) url += `&view=${view}`;
+    window.location.href = url;
 }
 
 function requireAuth(action) {
     if (isLoggedIn()) return true;
-    redirectToLogin(action);
+    if (action) {
+        sessionStorage.setItem("pendingAuthAction", JSON.stringify(action));
+    }
+    openAuthModal("gate");
     return false;
 }
 
@@ -201,8 +206,8 @@ function injectAuthModal() {
                 <h2>Sign in to continue</h2>
                 <p>You need an account to add products to your cart or complete your purchase.</p>
                 <div class="auth-gate-actions">
-                    <button class="btn-primary" data-target="login">Login</button>
-                    <button class="btn-secondary" data-target="register">Register</button>
+                    <button class="btn-primary" id="authGateLoginBtn">Login</button>
+                    <button class="btn-secondary" id="authGateRegisterBtn">Register</button>
                 </div>
             </div>
 
@@ -277,6 +282,8 @@ function injectAuthModal() {
     document.getElementById("authCloseBtn").addEventListener("click", closeAuthModal);
     document.getElementById("loginForm").addEventListener("submit", handleLoginSubmit);
     document.getElementById("registerForm").addEventListener("submit", handleRegisterSubmit);
+    document.getElementById("authGateLoginBtn").addEventListener("click", () => redirectToLogin());
+    document.getElementById("authGateRegisterBtn").addEventListener("click", () => redirectToLogin(null, "register"));
 }
 
 function switchAuthView(view) {

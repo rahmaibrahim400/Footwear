@@ -21,6 +21,11 @@ document.querySelectorAll("[data-target]").forEach((el) => {
     });
 });
 
+const requestedView = new URLSearchParams(window.location.search).get("view");
+if (requestedView === "register") {
+    switchAuthPageView("register");
+}
+
 document.querySelectorAll(".toggle-password").forEach((btn) => {
     btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.targetInput);
