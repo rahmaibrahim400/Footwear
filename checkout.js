@@ -10,8 +10,7 @@ const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const currentUser = getCurrentUser();
 if (!currentUser) {
-    sessionStorage.setItem("authRedirect", "checkout");
-    window.location.href = "index.html";
+    redirectToLogin();
 } else if (cart.length === 0) {
     window.location.href = "cart.html";
 }

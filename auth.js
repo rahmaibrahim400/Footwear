@@ -135,10 +135,18 @@ function logout() {
     });
 }
 
+function redirectToLogin(action) {
+    if (action) {
+        sessionStorage.setItem("pendingAuthAction", JSON.stringify(action));
+    }
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const query = window.location.search || "";
+    window.location.href = `login.html?redirect=${encodeURIComponent(currentPage + query)}`;
+}
+
 function requireAuth(action) {
     if (isLoggedIn()) return true;
-    authPendingAction = action || null;
-    openAuthModal("gate");
+    redirectToLogin(action);
     return false;
 }
 
@@ -485,21 +493,16 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCartBadge();
     updateWishlistBadge();
 
-    const redirectFlag = sessionStorage.getItem("authRedirect");
-    if (redirectFlag) {
-        sessionStorage.removeItem("authRedirect");
-        authPendingAction = { type: "gotoPage", page: `${redirectFlag}.html` };
-        openAuthModal("login");
-        Swal.fire({
-            title: "Please sign in to continue",
-            text: "You need to sign in first to continue",
-            icon: "info",
-            customClass: {
-                popup: "custom-swal",
-                title: "custom-title",
-                confirmButton: "custom-btn"
+    if (isLoggedIn()) {
+        const pendingRaw = sessionStorage.getItem("pendingAuthAction");
+        if (pendingRaw) {
+            sessionStorage.removeItem("pendingAuthAction");
+            try {
+                runPendingAction(JSON.parse(pendingRaw));
+            } catch (e) {
+                // ignore malformed pending action
             }
-        });
+        }
     }
 
     const productModal = document.getElementById("productModal");

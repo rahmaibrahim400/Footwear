@@ -1,9 +1,8 @@
-// Guard: guests get redirected to index.html and prompted to log in there.
+// Guard: guests get redirected straight to the login page.
 const profileUser = getCurrentUser();
 
 if (!profileUser) {
-    sessionStorage.setItem("authRedirect", "profile");
-    window.location.href = "index.html";
+    redirectToLogin();
 } else {
     document.getElementById("sidebarLogoutBtn").addEventListener("click", logout);
 
