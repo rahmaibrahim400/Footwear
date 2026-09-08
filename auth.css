@@ -1,0 +1,577 @@
+/* ============================================================
+   Auth modal base (shared modal shell, mirrors index.html's
+   existing #productModal look so both feel like the same system)
+   ============================================================ */
+
+.modal{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.modal-content{
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.close-btn{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 26px;
+    color: #606060;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.close-btn:hover{
+    color: red;
+    cursor: pointer;
+}
+
+/* ============================================================
+   Buttons (generic, reused by auth modal + profile page)
+   ============================================================ */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.15s ease;
+}
+
+.btn-primary{
+    background-color: #2C3E5C;
+    color: #fff;
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover{
+    background-color: #1A2A40;
+}
+
+.btn-secondary{
+    background-color: #f2f2f2;
+    color: #2C3E5C;
+}
+
+.btn-secondary:hover{
+    background-color: #e5e5e5;
+}
+
+.btn-danger{
+    background-color: rgb(219, 9, 9);
+    color: #fff;
+}
+
+.btn-danger:hover{
+    background-color: rgb(192, 5, 5);
+}
+
+/* ============================================================
+   Form fields (shared by auth modal + profile page)
+   ============================================================ */
+
+.form-group{
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.form-group label{
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #606060;
+}
+
+.form-group input{
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #f9f9f9;
+}
+
+.form-group input:focus{
+    border-color: #2C3E5C;
+    background-color: #fff;
+}
+
+.form-group input.invalid{
+    border-color: #e63946;
+    background-color: #fff5f5;
+}
+
+.field-error{
+    display: block;
+    min-height: 16px;
+    color: #e63946;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   Auth modal specifics
+   ============================================================ */
+
+.auth-modal-content{
+    width: min(420px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: authPopIn 0.3s ease;
+}
+
+@keyframes authPopIn{
+    from{ opacity: 0; transform: scale(0.95); }
+    to{ opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .auth-modal-content{
+        animation: none !important;
+    }
+
+    .shake{
+        animation: none !important;
+    }
+
+    .auth-view.active{
+        animation: none !important;
+    }
+}
+
+.shake{
+    animation: authShake 0.4s ease;
+}
+
+@keyframes authShake{
+    0%, 100%{ transform: translateX(0); }
+    20%{ transform: translateX(-8px); }
+    40%{ transform: translateX(8px); }
+    60%{ transform: translateX(-6px); }
+    80%{ transform: translateX(6px); }
+}
+
+.auth-view{
+    display: none;
+}
+
+.auth-view.active{
+    display: block;
+    animation: authFadeIn 0.3s ease;
+}
+
+@keyframes authFadeIn{
+    from{ opacity: 0; transform: translateY(6px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+.auth-view[data-view="gate"]{
+    text-align: center;
+    padding: 10px 5px;
+}
+
+.auth-gate-icon{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #eef1fa;
+    color: #2C3E5C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    margin: 0 auto 18px;
+}
+
+.auth-view[data-view="gate"] h2{
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.auth-view[data-view="gate"] p{
+    color: #999;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.auth-gate-actions{
+    display: flex;
+    gap: 12px;
+}
+
+.auth-gate-actions button{
+    flex: 1;
+}
+
+.auth-tabs{
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+    background-color: #f2f2f2;
+    padding: 5px;
+    border-radius: 30px;
+}
+
+.auth-tab{
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    color: #606060;
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active{
+    background-color: #2C3E5C;
+    color: #fff;
+}
+
+.auth-submit{
+    width: 100%;
+    margin-top: 8px;
+}
+
+.auth-switch-text{
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #999;
+}
+
+.auth-switch-text a{
+    color: #2C3E5C;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch-text a:hover{
+    text-decoration: underline;
+}
+
+/* ============================================================
+   Navbar auth widget
+   ============================================================ */
+
+.nav-login-btn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #2C3E5C;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-login-btn:hover{
+    background-color: #1A2A40;
+    transform: translateY(-1px);
+}
+
+.nav-user{
+    position: relative;
+}
+
+.nav-user-btn{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    padding: 6px 10px;
+    border-radius: 30px;
+    transition: background 0.2s ease;
+}
+
+.nav-user-btn:hover{
+    background-color: #f2f2f2;
+}
+
+.nav-avatar{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #2C3E5C;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.nav-avatar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nav-user-name{
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-user-menu{
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background-color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    border: 1px solid #eee;
+    min-width: 170px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.25s ease;
+    z-index: 50;
+}
+
+.nav-user-menu.open{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-user-menu a,
+.nav-user-menu button{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: background 0.2s ease;
+}
+
+.nav-user-menu a:hover,
+.nav-user-menu button:hover{
+    background-color: #f2f2f2;
+    color: #2C3E5C;
+}
+
+/* ============================================================
+   Profile page
+   ============================================================ */
+
+.profile-wrapper{
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 30px auto 60px;
+    padding: 0 30px;
+}
+
+.profile-card{
+    background-color: #fff;
+    border-radius: 20px;
+    border: 1px solid rgba(205, 202, 202, 0.5);
+    padding: 30px;
+    text-align: center;
+}
+
+.orders-card{
+    text-align: left;
+}
+
+.orders-card h3{
+    margin-bottom: 6px;
+}
+
+.profile-avatar-wrap{
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+}
+
+.profile-avatar-big{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #2C3E5C;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.profile-avatar-big img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-edit-btn{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #2C3E5C;
+    color: #fff;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.avatar-edit-btn:hover{
+    background-color: #1A2A40;
+    transform: scale(1.08);
+}
+
+.profile-card h2{
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.profile-email{
+    color: #999;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.profile-form-actions{
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.profile-form-actions button{
+    flex: 1;
+}
+
+.orders-list{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.order-card{
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 15px 18px;
+}
+
+.order-card-header{
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.order-items-count{
+    color: #606060;
+    margin-bottom: 4px;
+}
+
+.order-total{
+    font-weight: 700;
+    font-size: 18px;
+    color: #2C3E5C;
+}
+
+.orders-empty{
+    color: #999;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.orders-empty a{
+    color: #2C3E5C;
+    font-weight: 600;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 900px){
+    .profile-wrapper{
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 480px){
+    .auth-modal-content{
+        width: 92vw;
+        padding: 26px 18px;
+    }
+
+    .nav-user-name{
+        display: none;
+    }
+
+    .nav-user-menu{
+        min-width: 150px;
+    }
+
+    .profile-card{
+        padding: 22px;
+    }
+}

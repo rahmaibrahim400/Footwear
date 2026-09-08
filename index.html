@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Style Css -->
+    <link rel="stylesheet" href="reveal.css">
+    <link rel="stylesheet" href="mainStyle.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink:wght@100..900&family=Cairo:wght@200..
+       1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,
+       900&family=TASA+Explorer:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="Simple Suits Store Black Logo .png">
+    <title>Footwear</title>
+</head>
+
+<body class="light">
+    <!-- NavBar -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html"><img src="Simple Suits Store Black Logo .png" alt=""></a>
+
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Product Search...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="nav-icons">
+                <div class="shopping">
+                    <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+                    <span id="wishlistCount">0</span>
+                </div>
+                <div class="shopping">
+                    <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i></a>
+                    <span id="cartCount">0</span>
+                </div>
+                <div class="nav-auth" id="navAuth"></div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-content">
+        <img src="heroooo.jpeg" alt="" class="hero-bg-img">
+        <div class="hero-ring hero-ring-lg hero-ring-left"></div>
+        <div class="hero-ring hero-ring-sm hero-ring-left"></div>
+        <div class="hero-ring hero-ring-lg hero-ring-right"></div>
+        <div class="hero-ring hero-ring-sm hero-ring-right"></div>
+        <div class="hero-kicker">
+            <div class="hero-kicker-line"></div>
+            <div class="hero-kicker-text">Eastaide Collection &middot; SS26</div>
+        </div>
+        <div class="hero-left">
+            <h1 >
+                AIR JORDAN 6 G X EASTAIDE
+            </h1>
+            <P >
+                Engineered for comfort. Built to turn heads.
+            </P>
+            <div class="btns">
+                <a href="#shopNow">
+                    View Product
+                </a>
+                <a href="products.html" id="shoBtn">
+                    Shop Now <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-trust-divider"></div>
+            <div class="hero-price-line">STARTING AT <span>$129</span> &bull; FREE SHIPPING &bull; 30-DAY RETURNS</div>
+
+
+            <!-- <div class="social-icons">
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+            </div> -->
+
+        </div>
+    </section>
+
+    <section class="deals-sec">
+
+        <h3 class="reveal-item">Today Best Deals!</h3>
+
+        <div id="dealsProducts" data-reveal-group>
+        </div>
+
+    </section>
+
+    <section class="categories-sec">
+        <div class="categories-header">
+            <h2 class="reveal-item">Shop Now, Goodlook Later</h2>
+            <p class="reveal-item">We have a bunch collection for you! let's go explore and find your dream shoes, make it happen.</p>
+        </div>
+
+        <div class="categories-filter">
+            <div class="select-one">
+                <select id="categoriesFilter" class="filter-select">
+                    <option value="all">All</option>
+                    <option value="Women's Collection">Women</option>
+                    <option value="Casual Shoes">Casual Shoes</option>
+                    <option value="Sneakers">Sneakers</option>
+                    <option value="Running Shoes">Running Shoes</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+
+            <div class="select-tow">
+                <select id="brandFiltr" class="filter-select">
+                    <option value="Brand">Brand</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Puma">Puma</option>
+                    <option value="New Balance">New Balance</option>
+                    <option value="Converse">Converse</option>
+                    <option value="Vans">Vans</option>
+                    <option value="Reebok">Reebok</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="select-tow">
+                <select id="sortFilter" class="filter-select">
+                    <option value="default">Sort By</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating-desc">Top Rated</option>
+                </select>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </div>
+        <div class="products-grid" id="shopNow" data-reveal-group>
+        </div>
+
+        <button class="view-btn" id="viewBtn">
+            View More
+        </button>
+
+    </section>
+
+    <section class="brand-sec">
+        <h2 class="reveal-item">The Official Store of The Amazing Brand</h2>
+        <p class="reveal-item">We work together with high quality and famous brand around the world.</p>
+
+        <div class="brand-grid" id="brandGrid" data-reveal-group></div>
+
+        <button class="brand-view-btn" id="brandViewBtn">View more</button>
+    </section>
+
+    <section class="promotion-content">
+
+        <div class="banner-wrapper">
+            <img src="banner.jpg" alt="">
+            <div class="banner-content" data-reveal-group>
+                <h1 class="reveal-item">
+                    BRINGING YOU TO UPDATE FANTASTIC FOOTWEAR
+                </h1>
+                <P class="reveal-item">
+                    View all brands of our collection Footwear, there is another collection, please check it out, seriously!
+                </P>
+
+                <button class="about-us reveal-item" id="aboutUs">
+                    More about us
+                </button>
+            </div>
+        </div>
+
+
+
+
+    </section>
+
+    <footer>
+        <div class="site-footer">
+            <div class="footer-maian">
+                <h2>Footwear</h2>
+                <p>Footwear was designed and founded in 2023 by person.
+                    The theme is about sneakers ecommerce that use for shoes selling around the world.</p>
+                <div class="box">
+                    <div class="box-main">
+                        <h3>Don't Wanna Miss Our Offers?</h3>
+                        <p>Drop your email below, and start receiving the best offers from Footwear!</p>
+                    </div>
+                    <div class="your-eamail">
+                        <input type="text" id="email" placeholder="Your email@mail.com">
+                        <button>Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-group">
+                <div class="link-group">
+                    <h2>Products</h2>
+                    <ul>
+                        <li><a href="">Shoes</a></li>
+                        <li><a href="">Apparel</a></li>
+                    </ul>
+                </div>
+                <div class="link-group">
+                    <h2>Featured</h2>
+                    <ul>
+                        <li><a href="">New Arrivals</a></li>
+                        <li><a href="">Sale</a></li>
+                        <li><a href="">Start Selling</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="collections">
+                <h3>Collection</h3>
+                <ul>
+                    <li><a href="">Nike</a></li>
+                    <li><a href="">Adidas</a></li>
+                    <li><a href="">Puma</a></li>
+                    <li><a href="">New Balance</a></li>
+                    <li><a href="">Converce</a></li>
+                    <li><a href="">Vans</a></li>
+                    <li><a href="">Reebok</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-group">
+                <div class="link-group">
+                    <h2>Legal</h2>
+                    <ul>
+                        <li><a href="">PrivacyPolicy</a></li>
+                        <li><a href="">Terms and Conditions</a></li>
+                    </ul>
+                </div>
+
+                <div class="link-group">
+                    <h2>Support</h2>
+                    <ul>
+                        <li><a href="">Contact us</a></li>
+                        <li><a href="">Giv feedback</a></li>
+                        <li><a href="">Help center</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- SwalAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="auth.js"></script>
+    <script src="products-data.js"></script>
+    <script src="reveal.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

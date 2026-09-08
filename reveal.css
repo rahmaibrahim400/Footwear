@@ -1,0 +1,18 @@
+.reveal-item{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.reveal-item.revealed{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce){
+    .reveal-item{
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

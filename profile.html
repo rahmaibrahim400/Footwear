@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reveal.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single+Ink:wght@100..900&family=Cairo:wght@200..
+       1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,
+       900&family=TASA+Explorer:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="Simple Suits Store Black Logo .png">
+    <title>My Profile</title>
+</head>
+
+<body>
+    <!-- NavBar -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="index.html"><img src="Simple Suits Store Black Logo .png" alt=""></a>
+
+            <div class="search">
+                <input type="text" id="search-input" placeholder="Product Search...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="nav-icons">
+                <div class="shopping">
+                    <a href="wishlist.html"><i class="fa-solid fa-heart"></i></a>
+                    <span id="wishlistCount">0</span>
+                </div>
+                <div class="shopping">
+                    <a href="cart.html"><i class="fa-solid fa-bag-shopping"></i></a>
+                    <span id="cartCount">0</span>
+                </div>
+                <div class="nav-auth" id="navAuth"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="breadcrumb reveal-item">
+        <a href="index.html">Home</a> / <span class="current">My Profile</span>
+    </div>
+
+    <div class="profile-layout">
+        <aside class="profile-sidebar reveal-item">
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar-big" id="profileAvatarBig"></div>
+                <button class="avatar-edit-btn" id="avatarEditBtn" title="Change photo" type="button">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input type="file" id="avatarInput" accept="image/*" hidden>
+            </div>
+            <div class="sidebar-name" id="sidebarName"></div>
+            <div class="sidebar-email" id="sidebarEmail"></div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <button data-section="profile" class="active"><i class="fa-solid fa-user"></i> My Profile</button>
+                <button data-section="orders"><i class="fa-solid fa-box"></i> My Orders</button>
+                <button data-section="wishlist"><i class="fa-solid fa-heart"></i> My Wishlist</button>
+                <button data-section="addresses"><i class="fa-solid fa-location-dot"></i> Addresses</button>
+                <button data-section="payment"><i class="fa-solid fa-credit-card"></i> Payment Methods</button>
+                <button data-section="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+            </nav>
+
+            <button class="sidebar-logout-btn" id="sidebarLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </aside>
+
+        <div class="profile-content reveal-item" id="profileContent"></div>
+    </div>
+
+
+    <!-- SwalAlert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="auth.js"></script>
+    <script src="products-data.js"></script>
+    <script src="reveal.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>
